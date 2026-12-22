@@ -1301,3 +1301,5 @@ em .w { padding-right: .06em; margin-right: -.06em; }
   .hero__facts { grid-template-columns: 1fr; }
   .hero__facts div + div { border-left: 0; border-top: 1px solid var(--line); }
 }
+/* Barre flottante : le titre de la page ne se lit plus à travers */
+body:not(.menu-open) .hdr.is-compact .hdr__bar { background: rgb(17 17 19 / .96); }
