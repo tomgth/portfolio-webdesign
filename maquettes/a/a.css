@@ -1,0 +1,88 @@
+@font-face{font-family:"Roboto Serif C";src:url(../commun/fonts/robotoserif-c.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Bricolage";src:url(../commun/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--nuit:#0b0912;--asphalte:#191521;--lumiere:#ffe6bd;--tungstene:#ffb765;--violet:#8a5cff;--brume:#b9b2c4;--marge:clamp(20px,3.35vw,56px);
+ /* place de la vitre et du bandeau dans la photo, en % */ --fx:48.6%;--fy:25.7%;--fl:41.12%;--fh:42.08%;--by:15.8%;--bh:6.9%}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--nuit);color:var(--lumiere);font-family:"Bricolage",system-ui,sans-serif;color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tungstene);outline-offset:4px;border-radius:3px}
+.evitement{position:absolute;left:var(--marge);top:-60px;background:var(--lumiere);color:var(--nuit);padding:12px 18px;z-index:10}.evitement:focus{top:12px}
+.tete{position:absolute;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:clamp(18px,2.4vw,36px);height:84px;padding:0 var(--marge)}
+.logo{display:flex;align-items:center;gap:12px;margin-right:auto;font-weight:600;font-size:18px;text-decoration:none}
+.tete nav{display:flex;gap:clamp(16px,2vw,30px)}
+.tete nav a{font-size:16px;text-decoration:none;padding:8px 0;opacity:.86;transition:opacity .2s,text-shadow .2s}
+.tete nav a:hover{opacity:1;text-shadow:0 0 18px rgba(255,190,110,.9)}
+.bouton{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;background:var(--lumiere);color:#1b1108;font-weight:650;font-size:18px;text-decoration:none;border-radius:4px;box-shadow:0 0 0 1px rgba(255,230,189,.5),0 0 44px rgba(255,183,101,.32);transition:box-shadow .25s,background-color .25s}
+.bouton:hover{background:#fff3dc;box-shadow:0 0 0 1px #fff3dc,0 0 72px rgba(255,183,101,.62)}
+.bouton.petit{min-height:44px;padding:0 20px;font-size:16px;background:none;color:var(--lumiere);box-shadow:inset 0 0 0 1px rgba(255,230,189,.45)}
+.bouton.petit:hover{background:var(--lumiere);color:#1b1108}
+.menu{display:none;font:inherit;font-weight:600;color:inherit;background:none;border:0;min-height:44px;padding:0 0 0 12px}
+
+/* --ech : un centième de la largeur de la photo. Elle remplit l'écran, sans jamais rogner l'enseigne ni passer sous le texte.
+   --libre : la largeur du mur sombre, à gauche de la boutique, où se place le texte. */
+.une{--ech:max(1cqw,min(calc(1cqh*16/9),1.12cqw));--hp:calc(var(--ech)*56.25);--libre:calc(100cqw - var(--ech)*57 - var(--marge));container:une/size;position:relative;height:100svh;min-height:640px;overflow:hidden}
+.scene{position:absolute;right:0;top:max(calc(100cqh - var(--hp)),min(0px,calc(88px - var(--hp)*.14)));width:calc(var(--ech)*100);height:var(--hp)}
+.rue{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(180deg,transparent,#000 13%);mask:linear-gradient(180deg,transparent,#000 13%)}
+.fenetre{position:absolute;left:var(--fx);top:var(--fy);width:var(--fl);height:var(--fh);background:#0b0912}
+.fenetre .mini{position:absolute;inset:0}
+.vitre{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(20,10,4,.7),inset 0 10px 34px rgba(10,6,14,.5),inset 0 0 18px rgba(10,6,14,.35);background:linear-gradient(112deg,transparent 0 58%,rgba(255,255,255,.028) 58% 66%,transparent 66% 70%,rgba(255,255,255,.018) 70% 73%,transparent 73%)}
+.reflet{position:absolute;left:var(--fx);width:var(--fl);top:calc(var(--fy) + var(--fh) + 12%);height:24%;overflow:hidden;opacity:.55;mix-blend-mode:screen;-webkit-mask:radial-gradient(50% 100% at 50% 0,#000,transparent);mask:radial-gradient(50% 100% at 50% 0,#000,transparent)}
+.reflet img{width:100%;height:190%;object-fit:cover;transform:scaleY(-1);filter:blur(20px) saturate(1.4)}
+.noir{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,5,14,.72),rgba(7,5,14,.9));opacity:0;pointer-events:none}
+.bandeau{position:absolute;left:var(--fx);width:var(--fl);top:var(--by);height:var(--bh);margin:0;display:flex;align-items:center;justify-content:center;font-family:"Roboto Serif C",serif;font-size:calc(var(--ech)*2.9);line-height:1;color:#f0cf95;white-space:nowrap;text-shadow:0 .03em 0 rgba(20,8,4,.9),0 0 .5em rgba(255,190,110,.28)}
+
+.propos{position:absolute;z-index:2;left:var(--marge);top:clamp(100px,16.5cqh,176px);width:min(var(--libre),600px)}
+h1{margin:0;font-weight:400}
+.sur{display:block;font-size:17px;font-weight:500;color:var(--tungstene);margin-bottom:22px}
+.grand{display:block;font-family:"Roboto Serif C",Georgia,serif;font-size:min(calc(var(--libre)/4.75),12.5cqh,134px);line-height:.96;letter-spacing:-.026em;text-wrap:balance}
+.chapo{margin:clamp(16px,2.8cqh,28px) 0 0;font-size:clamp(17px,1.28vw,19px);line-height:1.55;color:#e4dbe0;max-width:29em;text-wrap:pretty}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:clamp(18px,3cqh,30px) 0 0}
+.lien{font-weight:550;font-size:18px;text-decoration-thickness:1px;text-underline-offset:7px;transition:text-underline-offset .2s}.lien:hover{text-underline-offset:10px}
+
+.une::after{content:"";position:absolute;z-index:1;inset:auto 0 0;height:190px;background:radial-gradient(780px 150px at 0 100%,rgba(8,6,14,.94) 45%,transparent);pointer-events:none}
+.une::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:130px;background:linear-gradient(180deg,rgba(8,6,14,.8),transparent);pointer-events:none}
+.heure{position:absolute;z-index:3;left:var(--marge);bottom:26px;margin:0;font-size:18px;color:var(--lumiere)}
+.heure b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--tungstene)}
+/* Les quatre panneaux de bois, sous la vitre, servent d'interrupteurs */
+.metiers{position:absolute;inset:0;border:0;margin:0;padding:0;pointer-events:none}
+.metiers legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.metiers label{position:absolute;pointer-events:auto;top:71.35%;height:8.16%;display:flex;align-items:center;justify-content:center;gap:.34em;font-family:"Roboto Serif C",serif;font-size:calc(var(--ech)*1.42);line-height:1;color:#d8bd95;cursor:pointer;transition:color .2s,text-shadow .2s}
+.metiers label:nth-of-type(1){left:49.32%;width:10.64%}.metiers label:nth-of-type(2){left:61.13%;width:7.32%}.metiers label:nth-of-type(3){left:69.53%;width:7.91%}.metiers label:nth-of-type(4){left:78.42%;width:11.33%}
+.metiers input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.metiers i{flex:none;width:.36em;height:.36em;border-radius:50%;background:#3b2f42;box-shadow:0 0 0 1px #8b7355;transition:background-color .15s,box-shadow .15s}
+.metiers label:hover{color:#fff3dc}
+.metiers label:has(:checked){color:#fff0d4;text-shadow:0 0 .9em rgba(255,183,101,.75)}
+.metiers input:checked~i{background:var(--tungstene);box-shadow:0 0 0 1px var(--tungstene),0 0 14px 2px rgba(255,183,101,.85)}
+.metiers label:has(:focus-visible){outline:3px solid var(--tungstene);outline-offset:-3px;border-radius:3px}
+
+/* La vitrine s'allume : deux hésitations, puis la lumière tient */
+.eteinte .fenetre .mini,.eteinte .reflet{opacity:0}.eteinte .noir{opacity:1}
+.allume .fenetre .mini{animation:allumer .62s linear both}.allume .reflet{animation:allumer-r .62s linear both}
+.allume .noir{animation:allumer-n .62s linear both}
+@keyframes allumer-n{0%{opacity:1}8%{opacity:.35}14%{opacity:.9}26%{opacity:.92}32%{opacity:.2}40%{opacity:.6}56%,100%{opacity:0}}
+@keyframes allumer{0%{opacity:0}8%{opacity:.7}14%{opacity:.12}26%{opacity:.1}32%{opacity:.86}40%{opacity:.4}56%,100%{opacity:1}}
+@keyframes allumer-r{0%{opacity:0}8%{opacity:.35}14%{opacity:.05}26%{opacity:.05}32%{opacity:.42}40%{opacity:.2}56%,100%{opacity:.5}}
+
+.change .fenetre .mini{animation:changer .34s linear both}.change .reflet{animation:changer-r .34s linear both}.change .noir{animation:changer-n .34s linear both}
+@keyframes changer{0%{opacity:.08}40%{opacity:.14}100%{opacity:1}}@keyframes changer-r{0%{opacity:.04}100%{opacity:.5}}@keyframes changer-n{0%{opacity:.62}100%{opacity:0}}
+
+@media (max-width:900px),(max-aspect-ratio:1/1){
+ :root{--fx:19.27%;--fy:47.27%;--fl:62.15%;--fh:24.9%;--by:40.2%;--bh:4.2%}
+ .tete{height:64px}.tete nav,.tete .bouton{display:none}.menu{display:block}
+ /* La vitre occupe presque toute la largeur ; la photo est calée pour que son bord haut arrive sous le texte */
+ .une{--ls:max(clamp(530px,150cqw,860px),104cqw);--hs:calc(var(--ls)*16/9);--haut:clamp(388px,48.6cqh,520px);height:max(100svh,780px);min-height:0}
+ .rue{-webkit-mask:none;mask:none}
+ .scene{width:var(--ls);height:var(--hs);left:50%;right:auto;bottom:auto;top:calc(var(--haut) - var(--hs)*.4727);transform:translateX(-50.35%)}
+ .bandeau{font-size:calc(var(--ls)*.062)}
+ .propos{top:78px;width:auto;right:var(--marge)}
+ .sur{margin-bottom:10px;font-size:16px}.grand{font-size:min(13.4cqw,92px);line-height:.98}
+ .chapo{display:none}
+ .actions{margin-top:20px;gap:12px;flex-wrap:nowrap}.bouton{min-height:54px;padding:0 14px}.actions .bouton{flex:0 1 270px;justify-content:center;white-space:nowrap}.actions .lien{padding:0 6px;white-space:nowrap;font-size:17px}
+ .metiers{inset:auto;left:50.35%;top:73.6%;width:min(calc(100cqw - 16px),560px);transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between}
+ .metiers label,.metiers label:nth-of-type(n){position:relative;left:auto;top:auto;width:auto;height:52px;font-size:clamp(17px,4.75vw,23px);gap:5px}
+ .metiers i{width:6px;height:6px}
+ .heure{right:var(--marge);bottom:18px;font-size:16px;line-height:1.4;text-align:center;text-wrap:balance}
+ .une::after{height:110px;background:linear-gradient(0deg,rgba(8,6,14,.92) 40%,transparent)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

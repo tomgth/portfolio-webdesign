@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c3fae">
+<title>Maquette B — Sur mesure</title>
+<link rel="stylesheet" href="../commun/minis.css">
+<link rel="stylesheet" href="b.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="tete">
+  <a class="logo" href="#" aria-label="ORYV Studio, accueil"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><ellipse cx="32" cy="30" rx="15.5" ry="20.5" fill="none" stroke="currentColor" stroke-width="9"/><ellipse cx="32" cy="34" rx="29" ry="7" fill="none" stroke="currentColor" stroke-width="2.6" transform="rotate(-14 32 34)"/></svg><span translate="no">ORYV Studio</span></a>
+  <nav aria-label="Navigation principale"><a href="#">Services</a><a href="#">Projets</a><a href="#">Tarifs</a><a href="#">À propos</a><a href="#">Contact</a></nav>
+  <a class="bouton petit" href="#">Obtenir un devis</a>
+  <button class="menu" type="button" aria-expanded="false">Menu</button>
+</header>
+<main id="contenu">
+<section class="une" aria-labelledby="titre">
+  <h1 id="titre"><span class="sur">Création de sites web sur mesure</span> <span class="debut">Le site que</span> <span class="enseigne" data-enseigne><span class="texte">votre activité</span></span> <span class="fin">mérite.</span></h1>
+  <div class="propos">
+    <p class="chapo">Un site sur mesure, où que vous soyez. ORYV Studio conçoit à distance des sites rapides, clairs et sécurisés, pensés pour présenter votre activité et générer des demandes.</p>
+    <p class="actions"><a class="bouton" href="#">Obtenir un devis</a><a class="lien" href="#">Voir les projets</a></p>
+    <ul class="prix"><li>Packs dès <b>390 € HT</b></li><li>100 % à distance, partout en France</li></ul>
+  </div>
+  <div class="essai">
+    <label for="nom">Écrivez le nom de votre entreprise</label>
+    <input id="nom" name="nom" type="text" maxlength="40" autocomplete="organization" spellcheck="false" placeholder="Votre activité…">
+  </div>
+  <div class="demo">
+    <div class="metiers" role="group" aria-label="Voir un exemple de site par métier"></div>
+    <div class="mini" role="img" data-vitrine></div>
+  </div>
+</section>
+</main>
+<script type="module" src="b.js"></script>
+</body>
+</html>

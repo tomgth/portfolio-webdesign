@@ -1,0 +1,71 @@
+/* Quatre petits sites d'exemple, en vrai HTML. Ils se redessinent selon la taille du cadre (container queries). */
+@font-face{font-family:"Big Shoulders";src:url(fonts/bigshoulders.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Caslon C";src:url(fonts/caslonc.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Instrument";src:url(fonts/instrument.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Gloock";src:url(fonts/gloock.woff2) format("woff2");font-weight:400;font-display:swap}
+
+.mini{container:mini/size;position:relative;overflow:hidden;isolation:isolate}
+.m{--u:1cqw;position:absolute;inset:0;overflow:hidden;font-size:calc(var(--u)*1.75);line-height:1.35;visibility:hidden}
+.m.actif{visibility:visible}
+.m img{position:absolute;display:block;object-fit:cover}
+.m p,.m ul{margin:0;padding:0;list-style:none}
+.m .btn{display:inline-block;font-weight:600;padding:.85em 1.3em;white-space:nowrap}
+.m .nom{position:absolute;margin:0;text-wrap:balance}
+
+/* Restaurant : la photo remplit tout, le nom est l'affiche */
+.m-restaurant{background:#0f0907;color:#f7ead8;font-family:"Instrument",sans-serif}
+.m-restaurant img{inset:0;width:100%;height:100%;object-position:70% 55%}
+.m-restaurant::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,7,5,.76) 0,rgba(12,7,5,.46) 42%,transparent 68%),linear-gradient(0deg,rgba(12,7,5,.72) 0,transparent 42%)}
+.m-restaurant>*:not(img){z-index:1}
+.m-restaurant .nav{position:absolute;top:calc(var(--u)*3.4);left:calc(var(--u)*4);right:calc(var(--u)*4);display:flex;gap:calc(var(--u)*3)}
+.m-restaurant .nav li:last-child{margin-left:auto;border-bottom:1px solid currentColor}
+.m-restaurant .nom{left:calc(var(--u)*3.6);bottom:calc(var(--u)*11);width:62%;font:400 calc(var(--u)*13)/.88 "Caslon C",serif;letter-spacing:-.025em}
+.m-restaurant .bas{position:absolute;left:calc(var(--u)*4);right:calc(var(--u)*4);bottom:calc(var(--u)*3.4);display:flex;align-items:center;gap:calc(var(--u)*2.4)}
+.m-restaurant .btn{background:#d6361f;color:#fff}
+
+/* Artisan : la matière d'abord, une typo de chantier */
+.m-artisan{background:#dfe4df;color:#16241d;font-family:"Instrument",sans-serif}
+.m-artisan .photo{position:absolute;inset:0 0 0 37%;overflow:hidden}
+.m-artisan .photo img{inset:0;width:100%;height:100%;object-position:60% 40%}
+.m-artisan .nav{position:absolute;z-index:2;top:calc(var(--u)*3.4);left:calc(var(--u)*4);width:30%;display:grid;gap:calc(var(--u)*.5)}
+.m-artisan .nav li:first-child{font-weight:700}
+.m-artisan .nom{z-index:2;left:calc(var(--u)*3.8);width:92%;max-height:calc(100cqh - var(--u)*28);bottom:calc(var(--u)*12.4);font:800 calc(var(--u)*15)/.98 "Big Shoulders",sans-serif;text-transform:uppercase;letter-spacing:-.005em}
+.m-artisan .bas{position:absolute;z-index:2;left:calc(var(--u)*4);right:calc(var(--u)*4);bottom:calc(var(--u)*3.4);display:flex;align-items:center;justify-content:space-between}
+.m-artisan .bas p{max-width:26%;line-height:1.25}
+.m-artisan .btn{background:#ffd84a;color:#16241d}
+
+/* Commerce : le mur de la boutique devient le fond du site */
+.m-commerce{background:#16352b;color:#ffe08a;font-family:"Instrument",sans-serif}
+.m-commerce img{inset:0;width:100%;height:100%;object-position:50% 100%}
+.m-commerce .nav{position:absolute;top:calc(var(--u)*3.4);left:calc(var(--u)*4);right:calc(var(--u)*4);display:flex;justify-content:space-between}
+.m-commerce .nom{left:calc(var(--u)*3.6);top:calc(var(--u)*7.4);width:92%;max-height:28cqh;font:400 calc(var(--u)*12.6)/.94 "Gloock",serif;letter-spacing:-.02em}
+.m-commerce .bas{position:absolute;right:calc(var(--u)*4);bottom:calc(var(--u)*3.4);display:flex;gap:calc(var(--u)*1.4);align-items:center}
+.m-commerce .btn{background:#ffb7a8;color:#3a0f12}
+
+/* Indépendant : le vide fait partie du dessin */
+.m-independant{background:#f3f4f2;color:#17181a;font-family:"Instrument",sans-serif}
+.m-independant img{right:0;top:0;width:66%;height:74%;object-position:70% 60%}
+.m-independant .nav{position:absolute;top:calc(var(--u)*3.4);left:calc(var(--u)*4);display:grid;gap:calc(var(--u)*.4)}
+.m-independant .nom{left:calc(var(--u)*3.7);bottom:calc(var(--u)*3);width:66%;max-height:21cqh;font:500 calc(var(--u)*8.4)/.96 "Instrument",sans-serif;letter-spacing:-.05em;font-stretch:88%}
+.m-independant .bas{position:absolute;right:calc(var(--u)*4);bottom:calc(var(--u)*3.4)}
+.m-independant .btn{border:1px solid currentColor;border-radius:99em}
+
+@container mini (max-aspect-ratio:1/1){
+ /* En portrait (téléphone) : le nom monte en haut, la photo prend le bas */
+ .m{--u:1.92cqw;font-size:calc(var(--u)*1.9)}
+ .m .masque-mobile{display:none}
+ .m-restaurant img{object-position:74% 100%;top:20%;height:80%}
+ .m-restaurant::after{background:linear-gradient(180deg,#0f0907 20%,transparent 52%),linear-gradient(0deg,rgba(12,7,5,.6) 0,transparent 26%)}
+ .m-restaurant .nom{width:87%;top:calc(var(--u)*8.6);bottom:auto}
+ .m-artisan .photo{inset:47% 0 0 0}
+ .m-artisan .nav{width:auto;right:calc(var(--u)*4);display:flex;justify-content:space-between}.m-artisan .nav li:nth-child(3){display:none}
+ .m-artisan .nom{width:90%;max-height:46cqh;top:calc(var(--u)*9);bottom:auto}
+ .m-artisan .bas p{display:none}
+ .m-commerce .nom{width:90%;max-height:37cqh;top:calc(var(--u)*8.6)}
+ .m-commerce .bas{right:auto;left:calc(var(--u)*4)}
+ .m-independant .nav{right:calc(var(--u)*4);display:flex;justify-content:space-between}
+ .m-independant img{width:100%;height:54%;top:auto;bottom:0}
+ .m-independant .nom{top:calc(var(--u)*9);bottom:auto;width:90%;max-height:32cqh}
+ .m-independant .bas{bottom:calc(var(--u)*3.4);left:calc(var(--u)*4);right:auto}
+ .m-independant .btn{background:#f3f4f2;border-color:#f3f4f2}
+}

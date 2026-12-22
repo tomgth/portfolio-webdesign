@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0912">
+<title>Maquette A — Vitrine de nuit</title>
+<link rel="stylesheet" href="../commun/minis.css">
+<link rel="stylesheet" href="a.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="tete">
+  <a class="logo" href="#" aria-label="ORYV Studio, accueil"><img src="../commun/img/logo.svg" width="36" height="36" alt=""><span translate="no">ORYV Studio</span></a>
+  <nav aria-label="Navigation principale"><a href="#">Services</a><a href="#">Projets</a><a href="#">Tarifs</a><a href="#">À propos</a><a href="#">Contact</a></nav>
+  <a class="bouton petit" href="#">Obtenir un devis</a>
+  <button class="menu" type="button" aria-expanded="false">Menu</button>
+</header>
+<main id="contenu">
+<section class="une" aria-labelledby="titre">
+  <div class="propos">
+    <h1 id="titre"><span class="sur">Création de sites web sur mesure</span> <span class="grand">Le site que votre activité mérite.</span></h1>
+    <p class="chapo">Un site sur mesure, où que vous soyez. ORYV Studio conçoit à distance des sites rapides, clairs et sécurisés, pensés pour présenter votre activité et générer des demandes.</p>
+    <p class="actions"><a class="bouton" href="#">Obtenir un devis</a><a class="lien" href="#">Voir les projets</a></p>
+  </div>
+  <div class="scene">
+    <picture><source media="(max-width:900px),(max-aspect-ratio:1/1)" srcset="../commun/img/devanture-portrait.webp"><img class="rue" src="../commun/img/devanture-paysage.webp" alt="" width="2048" height="1152"></picture>
+    <div class="reflet" aria-hidden="true"></div>
+    <i class="noir" aria-hidden="true"></i>
+    <p class="bandeau" data-bandeau aria-hidden="true"></p>
+    <div class="fenetre"><div class="mini" role="img" data-vitrine></div><i class="vitre" aria-hidden="true"></i></div>
+    <fieldset class="metiers"><legend>Voir un exemple de site par métier</legend></fieldset>
+  </div>
+  <p class="heure" data-heure></p>
+</section>
+</main>
+<script type="module" src="a.js"></script>
+</body>
+</html>
