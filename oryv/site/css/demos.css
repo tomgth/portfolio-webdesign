@@ -1,0 +1,73 @@
+/* Les trois sites de démonstration, parcourables. Marques fictives, créées par ORYV Studio. */
+@font-face{font-family:"Caslon C";src:url(/fonts/caslon-etroite-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Instrument";src:url(/fonts/instrument-sans-latin.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Anybody";src:url(/fonts/anybody-latin.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+.demo__ecran{container:demo/inline-size}
+.d{font-family:"Instrument",sans-serif;font-size:clamp(16px,1.45cqw,19px);line-height:1.55;overflow:hidden}
+.d p,.d ul,.d li{margin:0}.d img{width:100%;height:100%;object-fit:cover}
+.d button{border:0;background:none;padding:10px 0;color:inherit;text-align:left}.d button:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.d button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.d .d-btn{padding:15px 24px;font-weight:600;transition:opacity .2s}.d .d-btn:hover{opacity:.86;text-decoration:none}
+.d-nav{position:absolute;z-index:2;top:2.6cqw;left:4cqw;right:4cqw;display:flex;align-items:center;gap:6px 30px}.d-nav :last-child{margin-left:auto}
+.d-fin{padding:22px 4cqw;font-size:15px}
+
+/* Le Dragon : le noir, le rouge laqué, la vapeur */
+.d-dragon{background:#0f0907;color:#f7ead8}
+.d-dragon .haut{position:relative;height:50cqw;max-height:760px;min-height:470px}
+.d-dragon .haut img{position:absolute;inset:0;object-position:70% 55%}
+.d-dragon .haut::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,7,5,.8),rgba(12,7,5,.4) 46%,transparent 70%),linear-gradient(0deg,#0f0907,transparent 44%)}
+.d-dragon .affiche{position:absolute;z-index:1;left:4cqw;right:4cqw;bottom:4cqw}
+.d-dragon .nom{font:400 19cqw/.8 "Caslon C",serif;letter-spacing:-.035em;margin-left:-.04em}
+.d-dragon .affiche>div{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:4.6cqw}
+.d-dragon .d-btn{background:#d6361f;color:#fff}.d-dragon .d-btn--clair{background:#f7ead8;color:#8e1b12}
+.d-dragon .titre{font:400 clamp(48px,8.4cqw,120px)/.92 "Caslon C",serif;letter-spacing:-.025em}
+.d-dragon .plats{display:grid;grid-template-columns:4fr 6fr;gap:4cqw;padding:7cqw 4cqw}
+.d-dragon .plats li{display:grid;gap:2px;padding:18px 0;border-bottom:1px solid rgba(247,234,216,.22)}.d-dragon .plats li:first-child{padding-top:0}
+.d-dragon .plats b{font:400 clamp(26px,3cqw,42px)/1.1 "Caslon C",serif}.d-dragon .plats span{color:#cdb9a4}
+.d-dragon .large{height:44cqw;max-height:620px}
+.d-dragon .epicerie{display:grid;grid-template-columns:1fr 1fr;background:#8e1b12;color:#fff1df}
+.d-dragon .epicerie>div{padding:6cqw 4cqw;display:grid;gap:22px;align-content:center;justify-items:start}.d-dragon .epicerie p:not(.titre){max-width:26em}
+.d-dragon .venir{display:grid;grid-template-columns:1fr 1fr;gap:4cqw;padding:7cqw 4cqw;align-items:end}.d-dragon .venir div{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.d-dragon .d-fin{border-top:1px solid rgba(247,234,216,.22);color:#cdb9a4}
+
+/* Nova Studio : une typographie qui prend toute la place */
+.d-nova{background:#08060f;color:#f2efff;font-family:"Anybody",sans-serif;font-stretch:88%}
+.d-nova .haut{position:relative;height:60cqw;max-height:840px;min-height:480px;overflow:hidden}
+.d-nova .astre{position:absolute;width:62cqw;aspect-ratio:1;right:-9cqw;top:-7cqw;border-radius:50%;background:#6a2bff}
+.d-nova .astre::after{content:"";position:absolute;inset:0;border-radius:50%;background:#08060f;transform:translate(-26%,17%) scale(.86)}
+.d-nova .nom{position:absolute;left:3.4cqw;bottom:8.4cqw;font-weight:800;font-stretch:150%;font-size:22.5cqw;line-height:.74;letter-spacing:-.045em;mix-blend-mode:difference;color:#fff}
+.d-nova .sous{position:absolute;left:4cqw;right:4cqw;bottom:2.4cqw;display:flex;justify-content:space-between;gap:20px}
+.d-nova .phrase{padding:8cqw 4cqw;font-weight:600;font-stretch:112%;font-size:clamp(30px,5.6cqw,82px);line-height:1.04;letter-spacing:-.03em;max-width:15em}
+.d-nova .liste{border-top:1px solid #4b3f78}
+.d-nova .liste li{display:grid;grid-template-columns:1fr 1fr;align-items:baseline;gap:4px 4cqw;padding:2.2cqw 4cqw;border-bottom:1px solid #4b3f78;transition:background-color .2s}
+.d-nova .liste b{font-weight:700;font-stretch:130%;font-size:clamp(28px,5cqw,72px);line-height:1.05;letter-spacing:-.03em}.d-nova .liste li:hover{background:#6a2bff}
+.d-nova .appel{background:#6a2bff;padding:8cqw 4cqw;display:grid;gap:30px;justify-items:start}.d-nova .appel p{font-weight:800;font-stretch:140%;font-size:clamp(36px,8.6cqw,124px);line-height:.9;letter-spacing:-.045em}
+.d-nova .d-btn{background:#fff;color:#17092f;font-stretch:100%}
+.d-nova .d-fin{color:#b9aee0}
+
+/* Forma Studio : le vide fait partie du dessin */
+.d-forma{background:#f3f4f2;color:#17181a}
+.d-forma .haut{position:relative;height:58cqw;max-height:820px;min-height:480px}
+.d-forma .haut img{position:absolute;right:0;top:0;width:68%;height:78%;object-position:70% 60%}
+.d-forma .d-nav{right:auto;display:grid;gap:0}.d-forma .d-nav :last-child{margin:0}.d-forma .d-nav button{padding:4px 0}
+.d-forma .nom{position:absolute;left:3.7cqw;bottom:1.8cqw;font-weight:500;font-stretch:84%;font-size:13.6cqw;line-height:.9;letter-spacing:-.06em}
+.d-forma .role{position:absolute;right:4cqw;bottom:3.4cqw}
+.d-forma .phrase{padding:9cqw 4cqw;font-weight:500;font-stretch:88%;font-size:clamp(30px,5cqw,72px);line-height:1.06;letter-spacing:-.04em;max-width:15em}
+.d-forma .planches{display:grid;grid-template-columns:7fr 5fr;gap:4cqw 2.4cqw;padding:0 4cqw}
+.d-forma figure img{aspect-ratio:4/3;height:auto}.d-forma figure:nth-child(2){margin-top:12cqw}.d-forma figure:nth-child(2) img{aspect-ratio:4/5}.d-forma figcaption{padding-top:12px}
+.d-forma .approche{display:grid;grid-template-columns:4fr 8fr;gap:4cqw;padding:9cqw 4cqw}.d-forma .approche ul{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw}.d-forma .approche li{border-top:1px solid #17181a;padding-top:14px}.d-forma .approche b{display:block;font-weight:600;margin-bottom:6px}
+.d-forma .appel{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px;padding:6cqw 4cqw;background:#dfe2de}.d-forma .appel p{font-weight:500;font-stretch:88%;font-size:clamp(32px,5.4cqw,78px);line-height:1;letter-spacing:-.045em;max-width:9em}
+.d-forma .d-btn{border:1px solid #17181a;border-radius:99px}.d-forma .d-btn:hover{background:#17181a;color:#fff;opacity:1}
+.d-forma .d-fin{color:#4e5154}
+
+@container demo (max-width:640px){
+ .d-nav{top:16px;left:20px;right:20px;gap:0 20px}
+ .d-dragon .haut{height:600px}.d-dragon .haut img{object-position:76% 100%;top:24%;height:76%}.d-dragon .haut::after{background:linear-gradient(180deg,#0f0907 24%,transparent 56%),linear-gradient(0deg,#0f0907,transparent 40%)}
+ .d-dragon .affiche{left:20px;right:20px;top:92px;bottom:20px;display:flex;flex-direction:column;justify-content:space-between}.d-dragon .nom{font-size:29cqw}
+ .d-dragon .plats,.d-dragon .epicerie,.d-dragon .venir{grid-template-columns:1fr}.d-dragon .plats,.d-dragon .venir{padding:56px 20px;gap:28px}.d-dragon .epicerie>div{padding:44px 20px}.d-dragon .epicerie img{aspect-ratio:3/2}.d-dragon .large{height:64cqw}
+ .d-nova .haut{height:540px}.d-nova .astre{width:112cqw;right:-34cqw;top:-10cqw}.d-nova .nom{left:18px;bottom:96px;font-size:21cqw}.d-nova .sous{left:20px;right:20px;bottom:20px;display:grid;gap:2px}
+ .d-nova .phrase,.d-nova .appel{padding:56px 20px}.d-nova .liste li{grid-template-columns:1fr;padding:18px 20px}
+ .d-forma .haut{height:560px}.d-forma .d-nav{display:flex;right:20px;justify-content:space-between}.d-forma .haut img{width:100%;height:58%;top:auto;bottom:0}.d-forma .nom{left:18px;top:74px;bottom:auto;font-size:19cqw}.d-forma .role{left:20px;top:166px;right:auto;bottom:auto}
+ .d-forma .phrase{padding:64px 20px}.d-forma .planches,.d-forma .approche,.d-forma .approche ul{grid-template-columns:1fr;gap:28px}.d-forma .planches,.d-forma .approche,.d-forma .appel{padding-inline:20px}.d-forma .approche{padding-block:64px}.d-forma figure:nth-child(2){margin-top:0}.d-forma .appel{padding-block:48px}
+ .d-fin{padding:20px}
+}

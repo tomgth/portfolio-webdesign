@@ -1,0 +1,86 @@
+<!doctype html><html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light">
+<title>Devis — ORYV Studio</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/devis.css?v=20261128b">
+<script defer src="/js/config.js?v=20261128b"></script><script defer src="/js/tarifs-data.js?v=20261128b"></script><script defer src="/js/devis.js?v=20261128b"></script>
+</head><body>
+<div class="dv-toolbar" data-toolbar>
+  <p><strong>Devis prêt.</strong> Vérifiez, complétez les zones en pointillés si besoin, puis enregistrez-le en PDF.</p>
+  <button type="button" class="dv-btn" data-print>Télécharger en PDF</button>
+</div>
+
+<p class="dv-empty" data-empty hidden>Ce lien de devis est incomplet. Ouvrez-le depuis l’e-mail de demande de devis.</p>
+
+<article class="dv-sheet" data-sheet hidden>
+  <header class="dv-head">
+    <div class="dv-brand">
+      <img src="/images/oryv-logo.png" width="337" height="266" alt="">
+      <div>
+        <strong>ORYV Studio</strong>
+        <span>Tom GAUTHERON, entrepreneur individuel (EI)</span>
+        <span data-f="adresse"></span>
+        <span>SIRET : <span data-f="siret"></span></span>
+        <span>contact@oryv-studio.tech<span data-f="telephone-line"></span></span>
+      </div>
+    </div>
+    <div class="dv-title">
+      <h1>Devis</h1>
+      <dl>
+        <dt>N°</dt><dd data-f="numero"></dd>
+        <dt>Date</dt><dd data-f="date"></dd>
+        <dt>Valable jusqu’au</dt><dd data-f="validite"></dd>
+      </dl>
+    </div>
+  </header>
+
+  <section class="dv-client">
+    <h2>Client</h2>
+    <p class="dv-edit" contenteditable="plaintext-only" spellcheck="false" data-f="client-nom" data-placeholder="Nom du client"></p>
+    <p class="dv-edit" contenteditable="plaintext-only" spellcheck="false" data-f="client-entreprise" data-placeholder="Entreprise (facultatif)"></p>
+    <p class="dv-edit" contenteditable="plaintext-only" spellcheck="false" data-placeholder="Adresse du client (à compléter)"></p>
+    <p data-f="client-contact"></p>
+  </section>
+
+  <section>
+    <h2>Prestations</h2>
+    <p class="dv-note" data-f="sur-mesure" hidden>La base du projet (refonte ou site sur mesure) est à chiffrer : complétez la ligne ci-dessous avant l’envoi.</p>
+    <table class="dv-table">
+      <thead><tr><th scope="col">Désignation</th><th scope="col">Qté</th><th scope="col">Prix unitaire HT</th><th scope="col">Total HT</th></tr></thead>
+      <tbody data-lines></tbody>
+    </table>
+    <div class="dv-totals">
+      <p><span>Total HT</span><strong data-f="total"></strong></p>
+      <p class="dv-small">TVA non applicable, art. 293 B du CGI</p>
+      <p class="dv-grand"><span>Net à payer</span><strong data-f="net"></strong></p>
+    </div>
+
+    <div data-f="monthly-block" hidden>
+      <h3>Abonnements mensuels</h3>
+      <table class="dv-table">
+        <thead><tr><th scope="col">Désignation</th><th scope="col">Conditions</th><th scope="col">Prix HT / mois</th></tr></thead>
+        <tbody data-monthly></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="dv-conditions">
+    <h2>Conditions</h2>
+    <ul>
+      <li data-f="cond-acompte"></li>
+      <li data-f="cond-visibilite" hidden></li>
+      <li>Délai de réalisation : <span class="dv-edit dv-inline" contenteditable="plaintext-only" spellcheck="false">à définir ensemble</span>.</li>
+      <li>Paiement par carte bancaire via un lien sécurisé Stripe, ou par virement.</li>
+      <li>Devis valable 30 jours. Prestations soumises aux conditions générales de vente : oryv-studio.tech/cgv.</li>
+    </ul>
+  </section>
+
+  <section class="dv-sign">
+    <div><h2>Le prestataire</h2><p>Tom GAUTHERON — ORYV Studio</p></div>
+    <div><h2>Bon pour accord</h2><p>Date, signature et mention « Bon pour accord »</p><div class="dv-sign-box"></div></div>
+  </section>
+
+  <footer class="dv-foot">ORYV Studio · Tom GAUTHERON EI · SIRET <span data-f="siret-foot"></span> · TVA non applicable, art. 293 B du CGI</footer>
+</article>
+</body></html>
